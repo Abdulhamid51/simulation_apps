@@ -1,0 +1,104 @@
+:root {
+  --sim-bg: #eef1ff;
+  --sim-card: #ffffff;
+  --sim-text: #1c1d33;
+  --sim-muted: #6a6d85;
+  --sim-line: #dfe2f3;
+  --sim-accent: #5b5bf0;
+  color-scheme: light;
+  font-family: 'Nunito', system-ui, sans-serif;
+}
+:root[data-theme='dark'] {
+  --sim-bg: #11121c;
+  --sim-card: #1d1f2e;
+  --sim-text: #f2f3fa;
+  --sim-muted: #a0a3bc;
+  --sim-line: #31344a;
+  --sim-accent: #8484ff;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; }
+body { background: var(--sim-bg); color: var(--sim-text); overflow: hidden; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; opacity: 0.45; }
+
+.sim { height: 100dvh; display: flex; flex-direction: column; }
+.sim-bar { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 12px; }
+.sim-title { display: flex; flex-direction: column; line-height: 1.15; margin-right: auto; min-width: 0; }
+.sim-title span { font-size: 11px; color: var(--sim-muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+.sim-title strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sim-tool { width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--sim-card); border: 1px solid var(--sim-line); display: grid; place-items: center; }
+.sim-tool.bulb.on { background: #fff3bf; border-color: #f5c211; color: #5c4400; box-shadow: 0 0 16px #ffd43b99; }
+.sim-seg { display: flex; padding: 3px; gap: 2px; background: var(--sim-card); border: 1px solid var(--sim-line); border-radius: 12px; }
+.sim-seg button { padding: 5px 8px; border-radius: 9px; font-size: 13px; font-weight: 800; color: var(--sim-muted); }
+.sim-seg button.on { background: var(--sim-accent); color: #fff; }
+.sim-seg.wide button { flex: 1; padding: 9px; }
+
+.sim-stage { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; gap: 28px; padding: 0 16px 16px; }
+.phone { width: 400px; height: min(860px, 100%); flex: none; padding: 5px; border-radius: 48px; background: #0b0b0f; box-shadow: 0 24px 60px #0004, 0 0 0 1px #8885; }
+.phone-screen { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 43px; isolation: isolate; }
+
+.guide-ring { position: absolute; z-index: 200; pointer-events: none; border: 3px solid #ffb800; border-radius: 12px; animation: ring 1.3s ease-in-out infinite; }
+@keyframes ring { 0%, 100% { box-shadow: 0 0 0 0 #ffb80099, inset 0 0 0 0 #ffb80033; } 50% { box-shadow: 0 0 0 7px #ffb80022, inset 0 0 12px 2px #ffb80044; } }
+
+.guide-card { width: 340px; max-height: 100%; overflow-y: auto; background: var(--sim-card); color: var(--sim-text); border: 2px solid #ffc93c; border-radius: 22px; padding: 16px; box-shadow: 0 14px 40px #0002; }
+.guide-card header { display: flex; align-items: center; gap: 6px; }
+.guide-badge { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 13px; margin-right: auto; }
+.guide-icon-btn { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: var(--sim-muted); }
+.guide-minimize { display: none; }
+.guide-card h3 { margin: 10px 0 6px; font-size: 19px; }
+.guide-card p { margin: 0; line-height: 1.5; font-size: 15px; white-space: pre-line; }
+.guide-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; font-size: 13px; color: var(--sim-muted); font-weight: 700; }
+.guide-mini { width: auto; display: flex; align-items: center; gap: 6px; font-weight: 800; padding: 10px 14px; }
+
+.sim-btn { background: var(--sim-accent); color: #fff; border-radius: 12px; padding: 9px 16px; font-weight: 800; font-size: 14px; }
+.sim-btn.ghost { background: transparent; color: var(--sim-text); border: 1px solid var(--sim-line); }
+.sim-btn.danger { background: #e5484d; }
+
+.missions { margin-top: 14px; border-top: 1px solid var(--sim-line); padding-top: 10px; }
+.missions-head { width: 100%; display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.progress { flex: 1; height: 8px; background: var(--sim-line); border-radius: 8px; overflow: hidden; }
+.progress i { display: block; height: 100%; background: #2fbf71; transition: width 0.3s; }
+.missions ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 7px; font-size: 14px; }
+.missions li { display: flex; gap: 8px; align-items: flex-start; }
+.missions li.done { color: var(--sim-muted); text-decoration: line-through; }
+.check { width: 20px; height: 20px; flex: none; border-radius: 6px; border: 2px solid var(--sim-line); display: grid; place-items: center; }
+.done .check { background: #2fbf71; border-color: #2fbf71; color: #fff; }
+.next-mission { margin-top: 8px; font-size: 14px; font-weight: 700; }
+.next-mission small { color: var(--sim-muted); }
+
+.sim-modal { position: fixed; inset: 0; z-index: 500; background: #0008; display: grid; place-items: center; padding: 16px; }
+.sim-dialog { width: min(420px, 100%); max-height: 100%; overflow-y: auto; background: var(--sim-card); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.sim-dialog h2 { margin: 0 0 4px; font-size: 20px; }
+.sim-dialog label { font-weight: 800; font-size: 14px; margin-top: 6px; }
+.sim-dialog p { margin: 0; font-size: 14px; color: var(--sim-muted); }
+.sim-row { display: flex; justify-content: space-between; align-items: center; }
+.sim-row input { width: 22px; height: 22px; accent-color: var(--sim-accent); }
+.sim-confirm { display: grid; gap: 8px; }
+.sim-confirm p { color: var(--sim-text); font-weight: 700; }
+
+/* Planshet va kichik noutbuk: yo'riqnoma suzuvchi kartaga aylanadi */
+@media (max-width: 860px) {
+  .guide-card { position: fixed; z-index: 400; left: 10px; right: 10px; bottom: 70px; width: auto; max-width: 460px; margin: 0 auto; max-height: 42dvh; padding: 12px 14px; }
+  .guide-card.at-top { top: 112px; bottom: auto; }
+  .guide-card h3 { font-size: 16px; margin-top: 4px; }
+  .guide-card p { font-size: 14px; }
+  .guide-minimize { display: grid; }
+  .guide-mini { left: auto; width: auto; margin: 0; }
+}
+/* Telefon: ilova butun ekranni egallaydi */
+@media (max-width: 500px) {
+  .sim-bar { padding: 6px 8px; gap: 5px; border-bottom: 1px solid var(--sim-line); }
+  .sim-title span { display: none; }
+  .sim-title strong { font-size: 14px; }
+  .sim-tool { width: 36px; height: 36px; }
+  .sim-seg button { padding: 4px 6px; font-size: 12px; }
+  .sim-stage { padding: 0; }
+  .phone { width: 100%; height: 100%; padding: 0; border-radius: 0; box-shadow: none; }
+  .phone-screen { border-radius: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
